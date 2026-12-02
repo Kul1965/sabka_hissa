@@ -23,9 +23,9 @@
       "purpose": "maskable"
     },
     {
-      "src": "/sabka_hissa/icon-apple.png",
+      "src": "/sabka_hissa/sath-signboard-handshake.webp",
       "sizes": "180x180",
-      "type": "image/png",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]
