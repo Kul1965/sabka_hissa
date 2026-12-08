@@ -790,8 +790,8 @@ function renderMemberPortal(md){
  const works=md.works||[],entries=md.entries||[];
  const incomeRows=entries.filter(x=>['income','आय'].includes(String(x.type||'').toLowerCase()));
  const expenseRows=entries.filter(x=>['expense','खर्च'].includes(String(x.type||'').toLowerCase()));
- const incomeTotal=Number(md.companyTotalIncome??incomeRows.reduce((a,x)=>a+(Number(x.amount)||0),0));
- const expenseTotal=Number(md.companyTotalExpenses??expenseRows.reduce((a,x)=>a+(Number(x.amount)||0),0));
+ const incomeTotal=Number(md.memberIncomeShare??(Number(md.companyTotalIncome??incomeRows.reduce((a,x)=>a+(Number(x.amount)||0),0))*(Number(md.shareUnits)||0)/(Number(md.totalShareUnits)||Number(md.shareUnits)||1)));
+ const expenseTotal=Number(md.memberExpenseShare??(Number(md.companyTotalExpenses??expenseRows.reduce((a,x)=>a+(Number(x.amount)||0),0))*(Number(md.shareUnits)||0)/(Number(md.totalShareUnits)||Number(md.shareUnits)||1)));
  const workTotal=works.reduce((a,x)=>a+(Number(x.amount)||0),0);
  const fmtTotal=n=>money(n);
  $('memberActivitySummary').innerHTML=
