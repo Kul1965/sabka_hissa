@@ -790,13 +790,16 @@ function renderMemberPortal(md){
  const works=md.works||[],entries=md.entries||[];
  const incomeRows=entries.filter(x=>['income','आय'].includes(String(x.type||'').toLowerCase()));
  const expenseRows=entries.filter(x=>['expense','खर्च'].includes(String(x.type||'').toLowerCase()));
- const incomeTotal=Number(md.memberIncomeShare??(Number(md.companyTotalIncome??incomeRows.reduce((a,x)=>a+(Number(x.amount)||0),0))*(Number(md.shareUnits)||0)/(Number(md.totalShareUnits)||Number(md.shareUnits)||1)));
- const expenseTotal=Number(md.memberExpenseShare??(Number(md.companyTotalExpenses??expenseRows.reduce((a,x)=>a+(Number(x.amount)||0),0))*(Number(md.shareUnits)||0)/(Number(md.totalShareUnits)||Number(md.shareUnits)||1)));
+ const memberSharePercent=Math.max(0,Number.parseFloat(String(md.share||'0').replace('%',''))||0);
+ const companyIncome=Number(md.companyTotalIncome??incomeRows.reduce((a,x)=>a+(Number(x.amount)||0),0));
+ const companyExpenses=Number(md.companyTotalExpenses??expenseRows.reduce((a,x)=>a+(Number(x.amount)||0),0));
+ const incomeTotal=companyIncome*memberSharePercent/100;
+ const expenseTotal=companyExpenses*memberSharePercent/100;
  const workTotal=works.reduce((a,x)=>a+(Number(x.amount)||0),0);
  const fmtTotal=n=>money(n);
  $('memberActivitySummary').innerHTML=
- '<div class="stat"><small>💰 जम्मा आम्दानी</small><strong>'+fmtTotal(incomeTotal)+'</strong></div>'+
- '<div class="stat"><small>🧾 जम्मा खर्च</small><strong>'+fmtTotal(expenseTotal)+'</strong></div>'+
+ '<div class="stat"><small>💰 तपाईंको हिस्साको आम्दानी ('+memberSharePercent.toFixed(2)+'%)</small><strong>'+fmtTotal(incomeTotal)+'</strong></div>'+
+ '<div class="stat"><small>🧾 तपाईंको हिस्साको खर्च ('+memberSharePercent.toFixed(2)+'%)</small><strong>'+fmtTotal(expenseTotal)+'</strong></div>'+
  '<div class="stat"><small>📈 तपाईंको नाफा / घाटा हिस्सा</small><strong style="color:'+(profitShare<0?'#ff8992':'#8ce6b8')+'">'+(profitShare>0?'+':'')+fmtTotal(profitShare)+'</strong></div>'+
  '<div class="stat"><small>🛠️ काम / ज्याला रकम</small><strong>'+fmtTotal(workTotal)+'</strong></div>';
  const shareResult={date:'',title:profitShare>0?'तपाईंको हिस्सामा आएको नाफा':profitShare<0?'तपाईंको हिस्सामा आएको घाटा':'तपाईंको हिस्साको हालको अवस्था',detail:'कम्पनीको आम्दानी र खर्चको हिसाबअनुसार तपाईंको पूँजीमा परेको प्रभाव',amount:profitShare,shareResult:true};
