@@ -794,4 +794,156 @@ $('sendMemberMessage').onclick=sendMemberMessage;$('submitMoneyRequest').onclick
 savedConfig=window.SABKA_HISSA_MEMBER_CONFIG||JSON.parse(localStorage.getItem('sabkaHissaSupabaseConfigV1')||'{}');
 try{initClient();$('loginMsg').textContent='Admin ले दिएको Username र Password प्रयोग गरेर Login गर्नुहोस्।';}catch(e){showError(e.message)}
 if(client)client.auth.getSession().then(({data})=>{if(data.session)loadPortal(data.session.user).catch(e=>showError(e.message))});
+</script>
+<script>
+/* SABKA HISSA: Nepali UI localization. Only visible text and accessibility labels are translated; data keys and calculations stay unchanged. */
+(function(){
+ const phrases={
+ "अपनो हिस्सेदारी · अपनो हिस्सा":"हाम्रो साझेदारी · हाम्रो हिस्सा",
+ "Admin र Member का लागि एउटै सुरक्षित प्रवेश पृष्ठ":"प्रशासक र सदस्यका लागि एउटै सुरक्षित प्रवेश पृष्ठ",
+ "Admin Login":"प्रशासक लगइन","Member Login":"सदस्य लगइन","Admin Email":"प्रशासकको इमेल","Admin Password":"प्रशासकको पासवर्ड",
+ "Member Username":"सदस्य प्रयोगकर्ता नाम","Member Password":"सदस्य पासवर्ड","Sign In":"प्रवेश गर्नुहोस्",
+ "Admin र Member":"प्रशासक र सदस्य","Admin ले दिएको Username र Password प्रयोग गर्नुहोस्।":"प्रशासकले दिएको प्रयोगकर्ता नाम र पासवर्ड प्रयोग गर्नुहोस्।",
+ "Dashboard Overview":"ड्यासबोर्डको सारांश","Sabhi business aur members ka ek jagah hisaab":"सबै व्यवसाय र सदस्यहरूको एकै ठाउँमा हिसाब",
+ "Members aur unka ledger":"सदस्यहरू र उनीहरूको खाता विवरण","Har business ka alag record":"प्रत्येक व्यवसायको छुट्टै अभिलेख",
+ "Admin + Members investment":"प्रशासक र सदस्यहरूको लगानी","आज की अनुमानित बाजार कीमत":"आजको अनुमानित बजार मूल्य",
+ "सभी दर्ज Income entries":"दर्ता गरिएका सबै आम्दानी विवरण","खर्च + Duty मजदूरी":"खर्च र कामको ज्याला",
+ "Income − Expenses":"आम्दानी − खर्च","Duty hours aur मजदूरी रिकॉर्ड":"कामका घण्टा र ज्यालाको अभिलेख",
+ "पूरी जानकारी के लिए Share Market खोलें ↗":"पूरा विवरणका लागि शेयर बजार खोल्नुहोस् ↗",
+ "Investment ke hisaab se ownership; naye investment par percentage automatic update hoga.":"लगानीका आधारमा स्वामित्व निर्धारण हुन्छ; नयाँ लगानी हुँदा प्रतिशत स्वतः अद्यावधिक हुनेछ।",
+ "क्यों फायदा / घाटा हुआ? देखें":"नाफा वा घाटा किन भयो? हेर्नुहोस्",
+ "Total Share Units = Admin aur sabhi Members ki ledger mein darj units ka yog. Naya investment current unit rate par units banata hai; profit/loss se unit ki value badal sakti hai.":"जम्मा शेयर एकाइ = प्रशासक र सबै सदस्यको खाता विवरणमा दर्ता भएका एकाइहरूको योग। नयाँ लगानी हालको एकाइ दरअनुसार गणना हुन्छ; नाफा वा घाटाले एकाइको मूल्य परिवर्तन गर्न सक्छ।",
+ "Abhi koi entry nahi hai. Pehle member ya business add karein.":"अहिलेसम्म कुनै विवरण छैन। पहिले सदस्य वा व्यवसाय थप्नुहोस्।",
+ "Yeh pehla frontend demo hai. Secure login aur cloud database connect hone ke baad hi data sab devices par sync hoga.":"यो प्रारम्भिक नमुना हो। सुरक्षित लगइन र क्लाउड डाटाबेस जडान भएपछि मात्र सबै उपकरणमा डाटा समक्रमण हुनेछ।",
+ "पहले नाम और निवेश भरें। बाकी जानकारी बाद में भी जोड़ सकते हैं।":"पहिले नाम र लगानी भर्नुहोस्। बाँकी विवरण पछि पनि थप्न सक्नुहुन्छ।",
+ "Member का नाम *":"सदस्यको नाम *","मोबाइल नंबर":"मोबाइल नम्बर","शुरुआती निवेश ₹":"सुरुआती लगानी ₹",
+ "Member का प्रकार":"सदस्यको प्रकार","और जानकारी (वैकल्पिक) — फोटो और पता":"थप विवरण (ऐच्छिक) — तस्बिर र ठेगाना",
+ "पता":"ठेगाना","फोटो (Camera / Gallery)":"तस्बिर (क्यामेरा / ग्यालरी)","💾 Member सेव करें":"💾 सदस्य सुरक्षित गर्नुहोस्",
+ "Member Login बनाउनुहोस्":"सदस्य लगइन बनाउनुहोस्","Password (कम्तीमा 8 अक्षर)":"पासवर्ड (कम्तीमा ८ अक्षर)",
+ "Create Secure Login":"सुरक्षित लगइन बनाउनुहोस्","Cancel":"रद्द गर्नुहोस्",
+ "असली Email की जरूरत नहीं। Password केवल Supabase Auth में सुरक्षित रहता है।":"वास्तविक इमेल आवश्यक छैन। पासवर्ड Supabase Auth मा मात्र सुरक्षित रहन्छ।",
+ "यह अलग Member Login पेज है। Admin Dashboard का लिंक Member को न भेजें।":"यो छुट्टै सदस्य लगइन पृष्ठ हो। प्रशासक ड्यासबोर्डको लिङ्क सदस्यलाई नपठाउनुहोस्।",
+ "Admin ka apna lagaya hua paisa alag record hoga; naye member investment par share auto-update hoga.":"प्रशासकले लगानी गरेको रकम छुट्टै अभिलेख हुनेछ; सदस्यको नयाँ लगानी हुँदा शेयर स्वतः अद्यावधिक हुनेछ।",
+ "Member khojein / Search member":"सदस्य खोज्नुहोस्","Member visiting cards":"सदस्य परिचय कार्ड","Abhi member add nahi hua.":"अहिलेसम्म कुनै सदस्य थपिएको छैन।",
+ "Har business ka alag hisaab":"प्रत्येक व्यवसायको छुट्टै हिसाब","Business का नाम भरना जरूरी है।":"व्यवसायको नाम भर्नु आवश्यक छ।",
+ "Business का नाम *":"व्यवसायको नाम *","Business का प्रकार":"व्यवसायको प्रकार","💾 Business सेव करें":"💾 व्यवसाय सुरक्षित गर्नुहोस्",
+ "पहले Member को Staff में जोड़ें, फिर Duty ON / OFF करें":"पहिले सदस्यलाई कर्मचारी सूचीमा थप्नुहोस्, त्यसपछि काम सुरु / बन्द गर्नुहोस्",
+ "Member चुनें *":"सदस्य छान्नुहोस् *","काम / पद":"काम / पद","प्रति घंटा मजदूरी (₹) *":"प्रति घण्टा ज्याला (₹) *","काम का Business *":"काम गर्ने व्यवसाय *",
+ "💾 Staff सेव करें":"💾 कर्मचारी सुरक्षित गर्नुहोस्","Duty ON करते ही आने का समय और Duty OFF करते ही जाने का समय सेव होता है। Hourly Staff के कुल घंटे अपने-आप जुड़ते हैं।":"काम सुरु गर्दा आगमन समय र काम बन्द गर्दा प्रस्थान समय सुरक्षित हुन्छ। घण्टाका आधारमा काम गर्ने कर्मचारीको कुल समय स्वतः जोडिन्छ।",
+ "नई Salary Accounts से दर्ज करें":"नयाँ तलब खाता विवरणबाट दर्ता गर्नुहोस्","Salary Month":"तलब महिना","Payment Amount (₹) *":"भुक्तानी रकम (₹) *","Business / Labour Expense *":"व्यवसाय / श्रम खर्च *","💾 Save Payment":"💾 भुक्तानी सुरक्षित गर्नुहोस्",
+ "सभी Staff Payments एक ही जगह Accounts → Entries में दर्ज होंगे। वहीं से Edit / Delete करें।":"सबै कर्मचारी भुक्तानी खाता → विवरणमा दर्ता हुनेछन्। त्यहीँबाट सम्पादन वा हटाउनुहोस्।",
+ "Manual work entry":"कामको विवरण आफैँ दर्ता गर्नुहोस्","Member चुनें, Duty के घंटे और प्रति घंटे की मजदूरी भरें। रकम अपने-आप Member के Investment Account में जमा होगी।":"सदस्य छानेर कामका घण्टा र प्रतिघण्टा ज्याला भर्नुहोस्। रकम स्वतः सदस्यको लगानी खातामा जम्मा हुनेछ।",
+ "किस Member ने Duty की? *":"कुन सदस्यले काम गर्नुभयो? *","किस Business में Duty? *":"कुन व्यवसायमा काम गर्नुभयो? *","कुल घंटे *":"जम्मा घण्टा *","प्रति घंटा मजदूरी ₹ *":"प्रतिघण्टा ज्याला ₹ *",
+ "मजदूरी का हिसाब:":"ज्यालाको हिसाब:","काम सेव करते ही यह रकम Member के Investment Account में जमा होगी और Duty History में दर्ज होगी।":"काम सुरक्षित गरेपछि यो रकम सदस्यको लगानी खातामा जम्मा हुनेछ र कामको इतिहासमा दर्ता हुनेछ।",
+ "काम का प्रकार":"कामको प्रकार","Duty की तारीख":"काम गरेको मिति","💾 Duty सेव करें और मजदूरी जमा करें":"💾 काम सुरक्षित गरी ज्याला जम्मा गर्नुहोस्",
+ "Abhi work record nahi hai.":"अहिलेसम्म कामको अभिलेख छैन।","कंपनी के हिस्से की आज की कीमत और बदलाव":"कम्पनीको हिस्साको आजको मूल्य र परिवर्तन",
+ "कंपनी की आज की अनुमानित Value":"कम्पनीको आजको अनुमानित मूल्य","कुल Capital":"जम्मा पूँजी","Business Profit / Loss":"व्यवसायको नाफा / घाटा",
+ "यह कंपनी के रिकॉर्ड पर आधारित अनुमानित Index है, वास्तविक Stock Exchange का ट्रेडिंग भाव नहीं।":"यो कम्पनीको अभिलेखमा आधारित अनुमानित सूचकाङ्क हो, वास्तविक स्टक एक्सचेन्जको कारोबार मूल्य होइन।",
+ "दर्ज Income और Expenses के आधार पर":"दर्ता भएका आम्दानी र खर्चका आधारमा","Chart वास्तविक हिसाब के रिकॉर्ड से बनेगा।":"चार्ट वास्तविक हिसाबका अभिलेखबाट बन्नेछ।",
+ "मेहनत से खाते में जुड़ी रकम भी Member के Capital में शामिल है।":"कामबाट खातामा थपिएको रकम पनि सदस्यको पूँजीमा समावेश हुन्छ।",
+ "सिर्फ Income और Expense का Cash हिसाब":"आम्दानी र खर्चको नगद हिसाब मात्र","आमदनी या खर्च, Business और तारीख दर्ज करें। सभी रिकॉर्ड Cloud में sync होंगे।":"आम्दानी वा खर्च, व्यवसाय र मिति दर्ता गर्नुहोस्। सबै अभिलेख क्लाउडमा समक्रमण हुनेछन्।",
+ "हिसाब का प्रकार *":"कारोबारको प्रकार *","Category चुनें":"शीर्षक छान्नुहोस्","Member चुनने पर उपलब्ध रकम दिखेगी।":"सदस्य छानेपछि उपलब्ध रकम देखिनेछ।",
+ "From Member / जिससे पैसा जाएगा *":"पठाउने सदस्य *","To Member / जिसके खाते में जाएगा *":"पाउने सदस्य *","रकम ₹ *":"रकम ₹ *","Entry Date *":"कारोबार मिति *",
+ "Party / ग्राहक / सप्लायर":"पक्ष / ग्राहक / आपूर्तिकर्ता","किसलिए? / विवरण *":"केका लागि? / विवरण *","और जानकारी — Member, Bill और Photo":"थप विवरण — सदस्य, बिल र तस्बिर",
+ "Bill / Voucher नंबर":"बिल / भौचर नम्बर","Photo अपने-आप compress होगी।":"तस्बिर स्वतः सानो आकारमा रूपान्तरण हुनेछ।","💾 हिसाब सेव करें":"💾 हिसाब सुरक्षित गर्नुहोस्","रद्द करें":"रद्द गर्नुहोस्",
+ "Withdrawal और Salary requests · Admin approval":"निकासी र तलबका निवेदन · प्रशासकको स्वीकृति","Applications लोड हो रही हैं…":"निवेदनहरू लोड हुँदैछन्…",
+ "Company ki sampatti":"कम्पनीको सम्पत्ति","आज की अनुमानित कीमत भरें, खरीद की पुरानी कीमत नहीं।":"खरिद गर्दाको पुरानो मूल्य होइन, आजको अनुमानित मूल्य भर्नुहोस्।",
+ "संपत्ति का नाम *":"सम्पत्तिको नाम *","आज की कीमत ₹ *":"आजको मूल्य ₹ *","💾 संपत्ति सेव करें":"💾 सम्पत्ति सुरक्षित गर्नुहोस्",
+ "जरूरी बातें, हिसाब और दस्तावेज":"महत्त्वपूर्ण कुरा, हिसाब र कागजात","शीर्षक (वैकल्पिक)":"शीर्षक (ऐच्छिक)","विवरण *":"विवरण *","तारीख (नहीं भरें तो आज की)":"मिति (नभरे आजको मिति)","💾 नोट सुरक्षित करें":"💾 टिपोट सुरक्षित गर्नुहोस्",
+ "पासवर्ड, OTP या बैंक PIN यहाँ न लिखें।":"पासवर्ड, OTP वा बैंक PIN यहाँ नलेख्नुहोस्।",
+ "Member ki photo chunein aur seedha baat karein":"सदस्यको तस्बिर छानेर सिधै कुरा गर्नुहोस्","Quick Open / जल्दी खोलें":"छिटो खोल्नुहोस्",
+ "Member conversation":"सदस्यसँगको कुराकानी","Cloud messages load ho rahe hain…":"क्लाउड सन्देशहरू लोड हुँदैछन्…","Cloud chat status check ho raha hai…":"क्लाउड च्याटको अवस्था जाँच हुँदैछ…",
+ "पूरी बातचीत Delete":"पूरै कुराकानी हटाउनुहोस्","Company summary":"कम्पनीको सारांश",
+ "Demo data ka JSON backup is device ke Downloads folder mein save hoga. Yeh cloud backup nahi hai.":"नमुना डाटाको JSON ब्याकअप यस उपकरणको डाउनलोड फोल्डरमा सुरक्षित हुनेछ। यो क्लाउड ब्याकअप होइन।",
+ "⬇️ Create Backup":"⬇️ ब्याकअप बनाउनुहोस्","JSON backup file select karein":"JSON ब्याकअप फाइल छान्नुहोस्",
+ "Restore karne se browser ka current demo data replace hoga. Pehle backup bana lein.":"पुनःस्थापना गर्दा ब्राउजरको हालको नमुना डाटा प्रतिस्थापन हुनेछ। पहिले ब्याकअप बनाउनुहोस्।",
+ "Admin Name":"प्रशासकको नाम","Admin Photo (Camera / Gallery)":"प्रशासकको तस्बिर (क्यामेरा / ग्यालरी)",
+ "Save Admin Profile":"प्रशासकको प्रोफाइल सुरक्षित गर्नुहोस्","Remove Photo":"तस्बिर हटाउनुहोस्",
+ "Admin profile ka naam aur photo Save karne par Cloud mein Member Dashboard ke liye sync honge. Cloud login ON hona zaroori hai.":"प्रशासकको नाम र तस्बिर सुरक्षित गरेपछि सदस्य ड्यासबोर्डका लागि क्लाउडमा समक्रमण हुनेछ। क्लाउड लगइन सक्रिय हुनुपर्छ।",
+ "Card Photo (Camera / Gallery)":"कार्डको तस्बिर (क्यामेरा / ग्यालरी)","Slogan / Text":"नारा / पाठ","Save Card":"कार्ड सुरक्षित गर्नुहोस्",
+ "Cloud OFF — Login required":"क्लाउड बन्द — लगइन आवश्यक छ","Supabase Project URL":"Supabase परियोजनाको URL","Supabase anon / publishable key":"Supabase सार्वजनिक कुञ्जी",
+ "Connect & Sign In":"जडान गरी प्रवेश गर्नुहोस्","Sign Out":"बाहिरिनुहोस्","Cloud tabhi ON hoga jab Supabase login session verify hoga.":"Supabase लगइन सत्र प्रमाणित भएपछि मात्र क्लाउड सक्रिय हुनेछ।",
+ "SABKA HISSA · Dark Emerald & Gold":"SABKA HISSA · गाढा हरियो र सुनौलो",
+ "SABKA HISSA चलाउने सरल नेपाली पुस्तिका":"SABKA HISSA प्रयोग गर्ने सरल नेपाली पुस्तिका",
+ "स्वागत छ!":"स्वागत छ!","यह मार्गदर्शन Admin, Member र Staff ले एपका सुविधा सही तरिकाले प्रयोग गर्नका लागि बनाइएको हो। सुरुमा Admin ले आवश्यक विवरण भर्नुहोस्। Demo विवरण राखिएको छैन।":"यो पुस्तिका प्रशासक, सदस्य र कर्मचारीले एपका सुविधाहरू सही तरिकाले प्रयोग गर्नका लागि तयार गरिएको हो। सुरुमा प्रशासकले आवश्यक विवरण भर्नुहोस्। नमुना विवरण राखिएको छैन।",
+ "Member Login Link":"सदस्य लगइन लिङ्क","Copy Member Login Link":"सदस्य लगइन लिङ्क प्रतिलिपि गर्नुहोस्","Copy Members Login Link":"सदस्यहरूको लगइन लिङ्क प्रतिलिपि गर्नुहोस्",
+ "Admin Profile":"प्रशासकको प्रोफाइल","Company Profile":"कम्पनीको प्रोफाइल","Member Full History":"सदस्यको पूरा इतिहास",
+ "Income Details":"आम्दानीको विवरण","Expense Details — घाटे के कारण":"खर्चको विवरण — घाटाका कारण","Duty Wage Details":"कामको ज्याला विवरण",
+ "Staff Full Statement":"कर्मचारीको पूर्ण विवरण","Bill / Account Voucher":"बिल / खाता भौचर",
+ "Member Login":"सदस्य लगइन","Member":"सदस्य","Admin":"प्रशासक","Staff":"कर्मचारी","Business":"व्यवसाय",
+ "Dashboard":"ड्यासबोर्ड","Overview":"सारांश","Profile":"प्रोफाइल","Applications":"निवेदनहरू","Share":"हिस्सा","Ledger":"खाता विवरण",
+ "Messages":"सन्देशहरू","Message":"सन्देश","Reports":"प्रतिवेदनहरू","Backup":"ब्याकअप","Restore":"पुनःस्थापना","Settings":"सेटिङहरू",
+ "Income":"आम्दानी","Expense":"खर्च","Expenses":"खर्चहरू","Salary":"तलब","Duty":"काम","Work":"काम","History":"इतिहास",
+ "Capital":"पूँजी","Investment":"लगानी","Profit":"नाफा","Loss":"घाटा","Value":"मूल्य","Units":"एकाइहरू","Unit":"एकाइ",
+ "Current":"हालको","Total":"जम्मा","Amount":"रकम","Date":"मिति","Reason":"कारण","Details":"विवरण","Full":"पूर्ण",
+ "Personal":"व्यक्तिगत","Company":"कम्पनी","Status":"अवस्था","Pending":"बाँकी","Approved":"स्वीकृत","Reject":"अस्वीकार",
+ "Paid":"भुक्तानी भयो","Save":"सुरक्षित गर्नुहोस्","Edit":"सम्पादन गर्नुहोस्","Delete":"हटाउनुहोस्","Search":"खोज्नुहोस्",
+ "Select":"छान्नुहोस्","Add":"थप्नुहोस्","Refresh":"पुनःलोड गर्नुहोस्","Login":"लगइन","Logout":"लगआउट",
+ "Password":"पासवर्ड","Username":"प्रयोगकर्ता नाम","Photo":"तस्बिर","Camera":"क्यामेरा","Gallery":"ग्यालरी",
+ "Download":"डाउनलोड","Upload":"अपलोड","Today":"आज","Month":"महिना","Record":"अभिलेख","Details":"विवरण",
+ "Open":"खोल्नुहोस्","Close":"बन्द गर्नुहोस्","Send":"पठाउनुहोस्","Reply":"जवाफ","Install":"इन्स्टल गर्नुहोस्",
+ "Search words":"खोज्ने शब्दहरू","Category":"शीर्षक","All Records":"सबै अभिलेख","Members":"सदस्यहरू",
+ "Businesses":"व्यवसायहरू","Staff / Work":"कर्मचारी / काम","Bills / Accounts":"बिल / खाताहरू","Assets":"सम्पत्तिहरू",
+ "Notebook":"टिपोट पुस्तिका","Messages":"सन्देशहरू","Member Full History":"सदस्यको पूरा इतिहास",
+ "Member chunein":"सदस्य छान्नुहोस्","Select Member":"सदस्य छान्नुहोस्",
+ "Abhi koi Application nahi hai.":"अहिलेसम्म कुनै निवेदन छैन।","अभी कोई Application नहीं है।":"अहिलेसम्म कुनै निवेदन छैन।",
+ "अभी कोई संदेश नहीं है। Admin को पहला संदेश भेजें।":"अहिलेसम्म कुनै सन्देश छैन। प्रशासकलाई पहिलो सन्देश पठाउनुहोस्।",
+ "आपकी बातचीत यहाँ दिखेगी।":"तपाईंको कुराकानी यहाँ देखिनेछ।",
+ "आपकी पूँजी के आधार पर व्यक्तिगत Index":"तपाईंको पूँजीका आधारमा व्यक्तिगत सूचकाङ्क",
+ "आपकी पूँजी के आधार पर आपका व्यक्तिगत Index":"तपाईंको पूँजीका आधारमा तपाईंको व्यक्तिगत सूचकाङ्क",
+ "आपकी Ownership Share":"तपाईंको स्वामित्व हिस्सा","आपके Share Units":"तपाईंका शेयर एकाइहरू",
+ "मेरा हिसाब":"मेरो हिसाब","मेरा Share Index":"मेरो शेयर सूचकाङ्क","मेरी हिस्सेदारी":"मेरो साझेदारी",
+ "Money Application / पैसा आवेदन":"रकमसम्बन्धी निवेदन","Investment Withdrawal / निकासी":"लगानी फिर्ता / निकासी",
+ "Pending Salary / बाकी मजदूरी":"बाँकी तलब / ज्याला","उपलब्ध रकम लोड हो रही है…":"उपलब्ध रकम लोड हुँदैछ…",
+ "कितनी रकम चाहिए (₹)":"कति रकम चाहिन्छ (₹)","कारण":"कारण","＋ आवेदन भेजें":"＋ निवेदन पठाउनुहोस्",
+ "My Applications / मेरे आवेदन":"मेरा निवेदनहरू","Applications लोड हो रहे हैं…":"निवेदनहरू लोड हुँदैछन्…",
+ "मेरा मूल Capital":"मेरो मूल पूँजी","मेरा Munafa / Ghata":"मेरो नाफा / घाटा","आज की कुल Value":"आजको जम्मा मूल्य",
+ "Current Share Unit Price":"हालको शेयर एकाइ मूल्य","Ownership Share":"स्वामित्व हिस्सा",
+ "यह कंपनी के रिकॉर्ड पर आधारित अनुमानित Index है, असली Stock Exchange पर खरीदा-बेचा जाने वाला शेयर नहीं।":"यो कम्पनीको अभिलेखमा आधारित अनुमानित सूचकाङ्क हो, वास्तविक स्टक एक्सचेन्जमा किनबेच हुने शेयर होइन।",
+ "Income / Expense / Duty History":"आम्दानी / खर्च / कामको इतिहास","Admin के साथ आपकी Personal बातचीत":"प्रशासकसँगको तपाईंको व्यक्तिगत कुराकानी",
+ "आपकी बातचीत यहाँ दिखेगी।":"तपाईंको कुराकानी यहाँ देखिनेछ।","अभी कोई हिसाब रिकॉर्ड उपलब्ध नहीं है।":"अहिलेसम्म कुनै हिसाबको अभिलेख उपलब्ध छैन।",
+ "मेरा निवेश / Capital":"मेरो लगानी / पूँजी","आज की कुल Share Value":"आजको जम्मा शेयर मूल्य","Company Capital":"कम्पनीको पूँजी",
+ "Duty / Work Records":"कामका अभिलेख","Personal Share Index":"व्यक्तिगत शेयर सूचकाङ्क",
+ "Message लिखें...":"सन्देश लेख्नुहोस्...","रकम लिखें":"रकम लेख्नुहोस्","निकासी / Salary लेने का कारण":"निकासी / तलब लिनुको कारण",
+ "Photo चुनें":"तस्बिर छान्नुहोस्","Send":"पठाउनुहोस्","Admin Note:":"प्रशासकको टिप्पणी:","Status:":"अवस्था:",
+ "कारण:":"कारण:","मंजूर रकम:":"स्वीकृत रकम:","भुगतान तारीख:":"भुक्तानी मिति:"
+ };
+ const keys=Object.keys(phrases).sort((a,b)=>b.length-a.length);
+ const words={
+  "Admin":"प्रशासक","Member":"सदस्य","Staff":"कर्मचारी","Business":"व्यवसाय","Dashboard":"ड्यासबोर्ड",
+  "Overview":"सारांश","Profile":"प्रोफाइल","Applications":"निवेदनहरू","Application":"निवेदन","Share":"हिस्सा",
+  "Ledger":"खाता विवरण","Messages":"सन्देशहरू","Message":"सन्देश","Reports":"प्रतिवेदन","Backup":"ब्याकअप",
+  "Restore":"पुनःस्थापना","Settings":"सेटिङहरू","Income":"आम्दानी","Expense":"खर्च","Expenses":"खर्च",
+  "Salary":"तलब","Duty":"काम","Work":"काम","History":"इतिहास","Capital":"पूँजी","Investment":"लगानी",
+  "Profit":"नाफा","Loss":"घाटा","Value":"मूल्य","Units":"एकाइहरू","Unit":"एकाइ","Current":"हालको",
+  "Total":"जम्मा","Amount":"रकम","Date":"मिति","Reason":"कारण","Details":"विवरण","Full":"पूर्ण",
+  "Personal":"व्यक्तिगत","Company":"कम्पनी","Status":"अवस्था","Pending":"बाँकी","Approved":"स्वीकृत",
+  "Reject":"अस्वीकार","Paid":"भुक्तानी भयो","Save":"सुरक्षित गर्नुहोस्","Edit":"सम्पादन","Delete":"हटाउनुहोस्",
+  "Search":"खोज्नुहोस्","Select":"छान्नुहोस्","Add":"थप्नुहोस्","Refresh":"पुनःलोड","Login":"लगइन",
+  "Logout":"लगआउट","Password":"पासवर्ड","Username":"प्रयोगकर्ता नाम","Photo":"तस्बिर","Camera":"क्यामेरा",
+  "Gallery":"ग्यालरी","Download":"डाउनलोड","Upload":"अपलोड","Today":"आज","Month":"महिना","Record":"अभिलेख",
+  "Open":"खोल्नुहोस्","Close":"बन्द गर्नुहोस्","Send":"पठाउनुहोस्","Reply":"जवाफ","Install":"इन्स्टल",
+  "Loading":"लोड हुँदैछ","Live":"प्रत्यक्ष","Index":"सूचकाङ्क","Account":"खाता","Accounts":"खाताहरू",
+  "Payment":"भुक्तानी","Payment History":"भुक्तानी इतिहास","Statement":"विवरण","Name":"नाम","Phone":"फोन नम्बर",
+  "Address":"ठेगाना","Type":"प्रकार","Price":"मूल्य","Rate":"दर","Hour":"घण्टा","Hours":"घण्टा",
+  "Worker":"कामदार","Partner":"साझेदार","Customer":"ग्राहक","Voucher":"भौचर","Bill":"बिल","Note":"टिपोट",
+  "Reason":"कारण","Email":"इमेल","Connect":"जडान","Cloud":"क्लाउड","ON":"सुरु","OFF":"बन्द"
+ };
+ function translate(value){
+   let out=value;
+   for(const k of keys) out=out.split(k).join(phrases[k]);
+   for(const [k,v] of Object.entries(words)) out=out.replace(new RegExp('\\b'+k.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\$&')+'\\b','g'),v);
+   return out;
+ }
+ function translateNode(node){
+   if(node.nodeType===Node.TEXT_NODE){const p=node.parentElement;if(!p||/^(SCRIPT|STYLE|CODE|PRE|TEXTAREA)$/i.test(p.tagName))return;const v=translate(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v;}
+   else if(node.nodeType===Node.ELEMENT_NODE){
+     for(const attr of ['placeholder','title','aria-label','alt']) if(node.hasAttribute(attr)){const v=node.getAttribute(attr),t=translate(v);if(t!==v)node.setAttribute(attr,t);}
+     if(node.tagName==='INPUT' && ['button','submit','reset'].includes((node.type||'').toLowerCase())){const v=node.value,t=translate(v);if(t!==v)node.value=t;}
+     for(const child of node.childNodes) translateNode(child);
+   }
+ }
+ function start(){translateNode(document.body);const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(translateNode);else if(m.type==='characterData')translateNode(m.target);else if(m.type==='attributes')translateNode(m.target);}});mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','alt']});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
 </script></body></html>
