@@ -11,9 +11,9 @@
   "theme_color": "#0d563d",
   "icons": [
     {
-      "src": "/sabka_hissa/sath-signboard-handshake.webp",
+      "src": "/sabka_hissa/icon-apple.png",
       "sizes": "180x180",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "any"
     },
     {
