@@ -1,0 +1,20 @@
+{
+  "id": "/sabka_hissa/",
+  "name": "SABKA HISSA",
+  "short_name": "SABKA HISSA",
+  "description": "Partnership and business management",
+  "start_url": "/sabka_hissa/",
+  "scope": "/sabka_hissa/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eaf6ee",
+  "theme_color": "#0d563d",
+  "icons": [
+    {
+      "src": "/sabka_hissa/app-icon-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
