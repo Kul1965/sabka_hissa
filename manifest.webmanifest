@@ -11,16 +11,16 @@
   "theme_color": "#0d563d",
   "icons": [
     {
-      "src": "/sabka_hissa/icon-apple.png?v=5",
-      "sizes": "180x180",
-      "type": "image/png",
+      "src": "/sabka_hissa/icon.svg?v=6",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/sabka_hissa/icon-apple.png?v=5",
+      "src": "/sabka_hissa/icon-apple.png?v=6",
       "sizes": "180x180",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
