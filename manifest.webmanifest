@@ -11,6 +11,18 @@
   "theme_color": "#0d563d",
   "icons": [
     {
+      "src": "/sabka_hissa/sath-signboard-handshake.webp",
+      "sizes": "180x180",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/sabka_hissa/sath-signboard-handshake.webp",
+      "sizes": "180x180",
+      "type": "image/webp",
+      "purpose": "maskable"
+    },
+    {
       "src": "/sabka_hissa/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -21,12 +33,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
-    },
-    {
-      "src": "/sabka_hissa/sath-signboard-handshake.webp",
-      "sizes": "180x180",
-      "type": "image/webp",
-      "purpose": "any"
     }
   ]
 }
