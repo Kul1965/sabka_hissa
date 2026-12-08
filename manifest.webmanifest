@@ -11,13 +11,13 @@
   "theme_color": "#0d563d",
   "icons": [
     {
-      "src": "/sabka_hissa/icon.svg?v=6",
+      "src": "/sabka_hissa/icon.svg?v=7",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/sabka_hissa/icon-apple.png?v=6",
+      "src": "/sabka_hissa/icon-apple.png?v=7",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
