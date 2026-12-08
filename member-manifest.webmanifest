@@ -11,15 +11,15 @@
   "theme_color": "#0d563d",
   "icons": [
     {
-      "src": "/sabka_hissa/icon-apple.png",
+      "src": "/sabka_hissa/icon-apple.png?v=3",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/sabka_hissa/sath-signboard-handshake.webp",
+      "src": "/sabka_hissa/icon-apple.png?v=3",
       "sizes": "180x180",
-      "type": "image/webp",
+      "type": "image/png",
       "purpose": "maskable"
     },
     {
@@ -27,12 +27,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/sabka_hissa/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
     }
   ]
 }
