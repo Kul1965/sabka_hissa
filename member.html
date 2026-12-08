@@ -666,7 +666,17 @@ body{width:100%;overflow-x:hidden}
 
 /* Menu panel is positioned by JS against viewport to avoid all mobile clipping/stacking contexts. */
 #portal .member-menu.is-open .member-menu-list{display:grid!important;position:fixed!important;z-index:2147483000!important;max-height:70vh!important;overflow-y:auto!important;background:#082d21!important;border:2px solid #d9b85a!important;box-shadow:0 14px 32px #000c!important}
-\n/* Shared top signboard banner for member/customer/staff portal dashboards */\n.member-top-banner{width:100%;margin:0 0 12px;padding:0;overflow:hidden;border:1px solid #d9b85a;border-radius:13px;background:#082d21;box-shadow:0 5px 16px #0006}\n.member-top-banner img{display:block;width:100%;height:auto;max-height:110px;object-fit:fill}\n@media(max-width:520px){.member-top-banner{margin-bottom:10px;border-radius:10px}.member-top-banner img{min-height:54px;max-height:82px;object-fit:fill}}\n</style>
+\n/* Shared top signboard banner for member/customer/staff portal dashboards */\n.member-top-banner{width:100%;margin:0 0 12px;padding:0;overflow:hidden;border:1px solid #d9b85a;border-radius:13px;background:#082d21;box-shadow:0 5px 16px #0006}\n.member-top-banner img{display:block;width:100%;height:auto;max-height:110px;object-fit:fill}\n@media(max-width:520px){.member-top-banner{margin-bottom:10px;border-radius:10px}.member-top-banner img{min-height:54px;max-height:82px;object-fit:fill}}\n
+/* Mobile viewport containment: keep the member portal and signboard inside the screen */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-x:hidden!important}
+body{position:relative}
+.member-portal-wrap{display:block!important;width:calc(100% - 20px)!important;max-width:100%!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+.member-top-banner{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
+.member-top-banner img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:clamp(64px,18vw,110px)!important;object-fit:fill!important}
+#portal,.member-section,.member-hero,.member-summary,.member-dashboard-index,.member-share-market,.member-bottom-nav{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#portal *{min-width:0;max-width:100%;box-sizing:border-box}
+@media(min-width:700px){.member-portal-wrap{width:calc(100% - 40px)!important;max-width:1440px!important}.member-top-banner img{max-height:110px!important}}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./member-config.js"></script></head>
 <body><main class="wrap member-portal-wrap"><header class="member-top-banner"><img src="/sabka_hissa/member-green-banner.webp" alt="Kul Prasad Acharya — हाम्रो साथ तपाईंको हात" fetchpriority="high"></header>
 
